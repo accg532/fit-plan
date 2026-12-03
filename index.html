@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="钢铁猿减脂" />
+  <meta name="apple-mobile-web-app-title" content="燃脂打卡" />
   <meta name="theme-color" content="#f3f6fb" id="themeColorMeta" />
-  <title>钢铁猿减脂计划 · 长期动态打卡</title>
+  <title>FitPlan · 减脂健身与饮食打卡</title>
   <link rel="manifest" href="./manifest.json" />
   <link id="appleIconLink" rel="apple-touch-icon" href="" />
   <link id="faviconLink" rel="icon" href="" />
@@ -80,12 +81,14 @@
     input, select, textarea { font-size: 16px; }
 
     .app-shell {
-      max-width: 460px;
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
+      min-height: 100vh;
       min-height: 100dvh;
       overflow-x: clip;
       padding-top: calc(var(--safe-top) + 10px);
-      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 52px);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 54px);
       padding-left: max(12px, env(safe-area-inset-left, 0px));
       padding-right: max(12px, env(safe-area-inset-right, 0px));
     }
@@ -321,13 +324,14 @@
     }
 
     /* Dual Weight Box */
-    .dual-weight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dual-weight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .w-slot {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 9px 10px;
       cursor: pointer;
+      min-width: 0;
     }
     .w-slot.filled { border-color: var(--primary); background: var(--primary-soft); }
     .w-slot-label { font-size: 11.5px; color: var(--text-sub); display: flex; justify-content: space-between; }
@@ -353,7 +357,7 @@
     .week-kpi-lbl { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
 
     /* Quick Jump Cards on Home */
-    .quick-nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .quick-nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     .qnav-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -361,6 +365,7 @@
       padding: 11px;
       box-shadow: var(--shadow);
       cursor: pointer;
+      min-width: 0;
     }
     .qnav-card:active { transform: scale(0.97); }
     .qnav-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
@@ -372,8 +377,8 @@
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
 
     /* 4-mini trackers */
-    .mini-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px; box-shadow: var(--shadow); }
+    .mini-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px; box-shadow: var(--shadow); min-width: 0; }
     .mini-label { font-size: 11.5px; color: var(--text-sub); display: flex; justify-content: space-between; }
     .mini-val { font-size: 17px; font-weight: 800; margin: 3px 0 1px; }
     .mini-sub { font-size: 10.5px; color: var(--text-sub); }
@@ -489,7 +494,7 @@
       font-size: 12px;
     }
     .rescue-box.danger { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.28); }
-    .rescue-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .rescue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
     .rescue-chip { background: var(--surface); border-radius: 9px; padding: 6px 8px; font-size: 11.5px; }
 
     /* Exercise Card — Core Focus of Fitness Page */
@@ -659,7 +664,7 @@
       transform: translateX(-50%);
       bottom: calc(var(--nav-height) + var(--safe-bottom) + 10px);
       width: calc(100% - 24px);
-      max-width: 436px;
+      max-width: 456px;
       background: #111827;
       color: #fff;
       border-radius: 14px;
@@ -693,6 +698,7 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.04);
       display: flex;
       justify-content: center;
       align-items: stretch;
@@ -701,7 +707,7 @@
     [data-theme="dark"] .bottom-nav { background: rgba(20, 27, 39, 0.94); }
     .bottom-nav-inner {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       height: var(--nav-height);
@@ -746,28 +752,103 @@
     }
     .modal-mask.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 460px; max-height: 88dvh;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      max-height: 88dvh;
       overflow-y: auto;
+      overflow-x: hidden;
       background: var(--surface);
       border-radius: 22px 22px 0 0;
-      padding: 14px 15px calc(22px + var(--safe-bottom));
+      padding: 14px 15px calc(24px + var(--safe-bottom));
       box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
       -webkit-overflow-scrolling: touch;
     }
     .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 11px; }
-    .form-group { margin-bottom: 10px; }
-    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 4px; }
+    .form-group { margin-bottom: 10px; min-width: 0; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .form-input, .form-select {
-      width: 100%; padding: 9px 11px; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--surface-2); outline: none;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 42px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+    }
+    .form-select {
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-sub) 50%), linear-gradient(135deg, var(--text-sub) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 28px;
+    }
+    textarea.form-input {
+      height: auto;
+      padding: 9px 11px;
+      line-height: 1.45;
+    }
+    input[type="date"].form-input {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      line-height: normal;
     }
     .form-input:focus, .form-select:focus { border-color: var(--primary); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .form-row > * { min-width: 0; }
+    .form-row .btn {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 8px;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    /* Responsive Breakpoints for All Phones (iPhone 13 mini/SE 360-375px up to Pro Max / Mi / vivo 440px+) */
+    @media (max-width: 374px) {
+      .app-shell { padding-left: 10px; padding-right: 10px; }
+      .card, .compact-bar-card { padding: 11px; }
+      .brand-title { font-size: 16.5px; }
+      .week-kpi { padding: 7px 3px; }
+      .week-kpi-val { font-size: 13.5px; }
+      .qnav-big, .w-slot-val { font-size: 16px; }
+      .mini-val { font-size: 15.5px; }
+      .plan-tab-btn { font-size: 11px; padding: 6px 2px; }
+      .form-row .btn { font-size: 12px; }
+    }
+    @media (min-width: 420px) {
+      .app-shell { padding-left: 15px; padding-right: 15px; }
+      .card { padding: 14px 15px; }
+    }
+
+    .food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
     .food-chip {
       border: 1px solid var(--border); background: var(--surface-2);
-      border-radius: 11px; padding: 8px 9px; text-align: left; cursor: pointer;
+      border-radius: 11px; padding: 8px 9px; text-align: left; cursor: pointer; min-width: 0;
     }
     .food-chip:active { transform: scale(0.96); border-color: var(--primary); }
     .food-chip-name { font-size: 12.5px; font-weight: 600; }
@@ -812,8 +893,8 @@
     <!-- Top Header -->
     <div class="top-header">
       <div>
-        <div class="brand-title">🦍 钢铁猿减脂</div>
-        <div class="brand-sub" id="headerSub">男 · 27岁 · 166cm · 86.0kg → 目标 70.0kg</div>
+        <div class="brand-title">🏋️ FitPlan 燃脂计划</div>
+        <div class="brand-sub" id="headerSub">请在右上角 ⚙️ 设置你的身高、体重与目标</div>
       </div>
       <div style="display:flex; gap:5px;">
         <button class="icon-btn" onclick="openBurnCalcModal()" title="热量换算">🔥</button>
@@ -866,18 +947,29 @@
 
         <!-- ==================== PANE 0: 主页 (总览 + 体重 + 进度) ==================== -->
         <section class="page-pane" id="pane-home">
+          <!-- First-time Onboarding Tip (auto-hides after saving settings) -->
+          <div id="onboardingTip" class="card" style="display:none; background:var(--blue-soft); border-color:var(--blue); padding:11px 13px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:12.5px; line-height:1.45;">
+                <b>👋 首次使用？先设置你的身体参数</b><br/>
+                <span class="muted">填入性别、身高、体重后自动生成专属热量与训练计划（数据仅存你本机）。</span>
+              </div>
+              <button class="mini-btn blue" onclick="openSettingsModal()">去设置</button>
+            </div>
+          </div>
+
           <!-- Dynamic Weight Stage Banner -->
           <div class="stage-banner">
             <div class="stage-top">
               <div>
-                <div class="stage-tag" id="stageTag">第 1 天 · 阶段一</div>
-                <div class="stage-title" id="stageTitle">86.0kg · 大基数护膝启动期</div>
+                <div class="stage-tag" id="stageTag">第 1 天 · 动态阶段</div>
+                <div class="stage-title" id="stageTitle">燃脂启动期</div>
               </div>
               <button class="stage-pill-btn" onclick="openWeightModal('morning')">改体重</button>
             </div>
             <div class="stage-desc" id="stageDesc">体重每进入新阶段，自动重新匹配训练内容与每日热量！</div>
             <div class="stage-pills">
-              <button class="stage-pill-btn" onclick="openStageGuideModal()">📋 各体重阶段路线图</button>
+              <button class="stage-pill-btn" onclick="openStageGuideModal()">📋 我的专属三维方案</button>
               <button class="stage-pill-btn" onclick="goTab(2)">🏋️ 去今日健身 ›</button>
             </div>
           </div>
@@ -890,11 +982,16 @@
             <div class="week-kpi"><div class="week-kpi-val" id="kpiWDelta">--</div><div class="week-kpi-lbl">本周体重</div></div>
           </div>
 
+          <!-- Period Care Banner (Female period day only) -->
+          <div id="periodBannerHome" class="card" style="display:none; background:rgba(244, 114, 182, 0.13); border-color:rgba(244, 114, 182, 0.45); padding:10px 12px; font-size:12px; line-height:1.5;">
+            <b>🌸 生理期温和减脂关怀：</b>今日热量已自动放宽 <b>+120 kcal</b>（建议多喝温水、适量吃瘦牛肉/红枣补铁）。经期水肿涨 1–2kg 属正常现象，避免卷腹/倒立/高冲击，以散步拉伸或温和训练为主！
+          </div>
+
           <!-- Dual Daily Weight Check-in -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">⚖️ 每日双体重打卡 <span class="muted" style="font-weight:500;">(漏打一次没关系)</span></div>
-              <span class="badge badge-purple" id="homeBmiBadge">BMI 31.2</span>
+              <span class="badge badge-purple" id="homeBmiBadge">BMI --</span>
             </div>
             <div class="dual-weight-grid">
               <div class="w-slot" id="morningSlot" onclick="openWeightModal('morning')">
@@ -944,7 +1041,7 @@
             <div class="mini-card">
               <div class="mini-label"><span>👟 今日步数</span><span id="homeStepsKcal">0 kcal</span></div>
               <div class="mini-val" id="homeStepsVal">0</div>
-              <div class="mini-sub">看 iPhone「健康」填入</div>
+              <div class="mini-sub">看手机健康 / 微信运动</div>
               <div class="chip-row">
                 <button class="mini-btn primary" onclick="openStepsModal()">填步数</button>
                 <button class="mini-btn" onclick="addSteps(1000)">+1千</button>
@@ -959,11 +1056,12 @@
 
             <div class="mini-card">
               <div class="mini-label"><span>🌙 状态打卡</span><span id="homeHabitCnt">0/2</span></div>
-              <div class="chip-row" style="margin-top:6px;">
-                <button class="mini-btn" id="sleepHabitBtn" onclick="toggleHabit('sleep')">😴 早睡</button>
-                <button class="mini-btn" id="poopHabitBtn" onclick="toggleHabit('poop')">🚽 排便</button>
+              <div class="chip-row" style="margin-top:6px; gap:5px;">
+                <button class="mini-btn" style="padding:4px 7px; font-size:11.5px;" id="sleepHabitBtn" onclick="toggleHabit('sleep')">😴 早睡</button>
+                <button class="mini-btn" style="padding:4px 7px; font-size:11.5px;" id="poopHabitBtn" onclick="toggleHabit('poop')">🚽 排便</button>
+                <button class="mini-btn" style="display:none; padding:4px 7px; font-size:11.5px;" id="periodHabitBtn" onclick="toggleHabit('period')">🌸 生理期</button>
               </div>
-              <div class="mini-sub" style="margin-top:5px;">熬夜/便秘易致体重虚高</div>
+              <div class="mini-sub" id="homeHabitSub" style="margin-top:5px;">熬夜/便秘易致体重虚高</div>
             </div>
           </div>
 
@@ -1006,10 +1104,10 @@
             <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
               <div>
                 <span style="font-size:13px; color:var(--text-sub);">今日热量</span>
-                <strong style="font-size:18px; margin-left:4px;" id="dietCalMain">0 / 1900</strong>
+                <strong style="font-size:18px; margin-left:4px;" id="dietCalMain">0 / --</strong>
                 <span class="muted">kcal</span>
               </div>
-              <span class="badge badge-green" id="dietRemainBadge">还可吃 1900</span>
+              <span class="badge badge-green" id="dietRemainBadge">计算中</span>
             </div>
             <div class="progress-track" style="height:8px; margin-top:6px;">
               <div id="dietMainBar" class="progress-fill" style="width:0%; background:var(--primary);"></div>
@@ -1114,7 +1212,7 @@
           <!-- 5. Secondary: Actual Cardio Machine Logger -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">🏃 钢铁猿有氧实录</div>
+              <div class="card-title">🏃 健身房有氧实录</div>
               <span class="badge badge-green" id="cardioLoggedBadge">待记录</span>
             </div>
             <div class="form-row">
@@ -1205,16 +1303,16 @@
         <button class="mini-btn" onclick="closeModal('weightModal')">关闭</button>
       </div>
       <div class="tip-block">
-        早起空腹称代表<b>真实减脂趋势</b>，睡前称看<b>全天波动</b>，漏打一次也没关系。体重进入新阶段（如 86kg → 78kg）时，系统会<b>自动为你更新每周训练强度与热量目标</b>！
+        早起空腹称代表<b>真实减脂趋势</b>，睡前称看<b>全天波动</b>，漏打一次也没关系。随着体重与 BMI 进入新阶段，系统会<b>自动为你更新每周训练强度与热量目标</b>！
       </div>
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">☀️ 早起空腹 (kg)</label>
-          <input type="number" step="0.1" id="modalMorningW" class="form-input" placeholder="如 85.4" />
+          <input type="number" step="0.1" id="modalMorningW" class="form-input" placeholder="如 72.5" />
         </div>
         <div class="form-group">
           <label class="form-label">🌙 睡前体重 (kg)</label>
-          <input type="number" step="0.1" id="modalNightW" class="form-input" placeholder="如 86.2" />
+          <input type="number" step="0.1" id="modalNightW" class="form-input" placeholder="如 73.2" />
         </div>
       </div>
       <div class="form-group">
@@ -1230,11 +1328,12 @@
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="card-header">
-        <div class="card-title">📋 动态体重分阶段路线图</div>
+        <div class="card-title">📋 我的专属减脂方案（性别 × 年龄 × BMI）</div>
         <button class="mini-btn" onclick="closeModal('stageGuideModal')">关闭</button>
       </div>
-      <div class="muted" style="margin-bottom:9px;">
-        记录最新体重后（例如这个月 86kg，下个月 78kg），系统自动切换以下对应方案：
+      <div id="personalPlanSummary" style="margin-bottom:10px;"></div>
+      <div class="muted" style="margin-bottom:8px;">
+        随着体重下降、BMI 跨入新阶段，系统会自动升级以下训练与饮食方案：
       </div>
       <div id="stageRoadmapList"></div>
     </div>
@@ -1254,10 +1353,10 @@
         <div class="form-group" style="margin-bottom:7px;">
           <input type="text" id="customFoodName" class="form-input" placeholder="食物名称，如：楼下蛋炒粉、清蒸鱼" />
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px; margin-bottom:7px;">
-          <input type="number" id="customFoodCal" class="form-input" placeholder="热量 kcal" />
-          <input type="number" id="customFoodPro" class="form-input" placeholder="蛋白g(选)" />
-          <input type="number" id="customFoodCarb" class="form-input" placeholder="碳水g(选)" />
+        <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:7px;">
+          <input type="number" id="customFoodCal" class="form-input" style="padding:0 8px;" placeholder="热量kcal" />
+          <input type="number" id="customFoodPro" class="form-input" style="padding:0 8px;" placeholder="蛋白g" />
+          <input type="number" id="customFoodCarb" class="form-input" style="padding:0 8px;" placeholder="碳水g" />
         </div>
         <div style="display:flex; gap:7px;">
           <button class="btn btn-primary" style="flex:1; padding:8px;" onclick="addCustomFood(false)">添加到本餐</button>
@@ -1310,6 +1409,7 @@
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="saveCustomDrink()">添加自定义饮品</button>
+      <div id="modalTodayDrinksBox" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -1322,7 +1422,7 @@
         <button class="mini-btn" onclick="closeModal('stepsModal')">关闭</button>
       </div>
       <div class="tip-block">
-        打开 iPhone 16 Pro 自带<b>「健康」App → 步数</b>（或微信运动），把数字填在这里即可自动换算消耗。
+        打开手机自带健康 App（如<b>苹果「健康」/ 小米运动健康 / vivo 健康 / 微信运动</b>），把今日步数填在这里即可自动换算消耗。
       </div>
       <div class="form-group">
         <input type="number" id="stepsInputField" class="form-input" placeholder="如 8500" />
@@ -1345,7 +1445,7 @@
         <div class="card-title">🔥 热量补救换算器</div>
         <button class="mini-btn" onclick="closeModal('burnCalcModal')">关闭</button>
       </div>
-      <div class="muted" style="margin-bottom:8px;">按你当前最新体重精准换算钢铁猿器械消耗：</div>
+      <div class="muted" style="margin-bottom:8px;">按你当前最新体重实时换算健身房器械消耗：</div>
       <div class="form-group">
         <input type="number" id="calcKcalInput" class="form-input" value="400" oninput="renderBurnCalc()" />
       </div>
@@ -1370,38 +1470,45 @@
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">身高 (cm)</label>
-          <input type="number" id="setHeight" class="form-input" />
+          <label class="form-label">性别</label>
+          <select id="setGender" class="form-select">
+            <option value="male">男</option>
+            <option value="female">女</option>
+          </select>
         </div>
         <div class="form-group">
           <label class="form-label">年龄 (岁)</label>
-          <input type="number" id="setAge" class="form-input" />
+          <input type="number" id="setAge" class="form-input" placeholder="如 25" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">身高 (cm)</label>
+          <input type="number" id="setHeight" class="form-input" placeholder="如 170" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">步数目标</label>
+          <input type="number" step="500" id="setStepsTarget" class="form-input" placeholder="如 8000" />
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">初始体重 (kg)</label>
-          <input type="number" step="0.1" id="setInitWeight" class="form-input" />
+          <input type="number" step="0.1" id="setInitWeight" class="form-input" placeholder="如 75.0" />
         </div>
         <div class="form-group">
-          <label class="form-label">阶段目标体重 (kg)</label>
-          <input type="number" step="0.5" id="setGoalWeight" class="form-input" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">减脂开始日期</label>
-          <input type="date" id="setStartDate" class="form-input" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">步数目标</label>
-          <input type="number" step="500" id="setStepsTarget" class="form-input" />
+          <label class="form-label">目标体重 (kg)</label>
+          <input type="number" step="0.5" id="setGoalWeight" class="form-input" placeholder="如 65.0" />
         </div>
       </div>
       <div class="form-group">
+        <label class="form-label">减脂开始日期</label>
+        <input type="date" id="setStartDate" class="form-input" />
+      </div>
+      <div class="form-group">
         <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer;">
-          <input type="checkbox" id="setAutoStage" style="width:18px; height:18px;" onchange="toggleManualTargetsUI()" />
-          按当前体重自动调整热量与训练强度
+          <input type="checkbox" id="setAutoStage" style="width:18px; height:18px; flex-shrink:0;" onchange="toggleManualTargetsUI()" />
+          <span>按当前体重/BMI自动调整热量与训练强度</span>
         </label>
       </div>
       <div class="form-row" id="manualTargetsRow">
@@ -1417,11 +1524,16 @@
       <button class="btn btn-primary btn-full" onclick="saveSettings()">保存设置</button>
 
       <div class="divider"></div>
-      <div style="font-size:13px; font-weight:700; margin-bottom:6px;">💾 数据备份与文件导入/导出（防丢）</div>
-      <div class="form-row" style="margin-bottom:7px;">
+      <div style="font-size:13px; font-weight:700; margin-bottom:5px;">📅 每周默认训练排班（点击循环切换）</div>
+      <div class="muted" style="margin-bottom:7px;">自定义你每周哪几天去健身房，日历与每日计划自动同步：</div>
+      <div id="weekScheduleGrid" style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px; margin-bottom:10px;"></div>
+
+      <div class="divider"></div>
+      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">💾 数据备份与恢复（数据仅存本机）</div>
+      <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupFile(this)" />
+      <div class="form-row" style="margin-bottom:8px;">
         <button class="btn btn-secondary" onclick="downloadBackupFile()">📥 导出备份文件</button>
         <button class="btn btn-secondary" onclick="document.getElementById('backupFileInput').click()">📂 从文件恢复</button>
-        <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupFile(this)" />
       </div>
       <div class="form-row" style="margin-bottom:8px;">
         <button class="btn btn-secondary" onclick="exportData()">📋 复制备份码</button>
@@ -1434,8 +1546,9 @@
       <div class="divider"></div>
       <div class="form-row">
         <button class="btn btn-secondary" style="font-size:12px;" onclick="resetDefaultBreakfast()">🥟 重置默认早餐</button>
-        <button class="btn btn-secondary" style="font-size:12px; color:var(--red);" onclick="resetCurrentDay()">🗑️ 清空当日记录</button>
+        <button class="btn btn-secondary" style="font-size:12px; color:var(--orange);" onclick="resetCurrentDay()">🗑️ 清空当日记录</button>
       </div>
+      <button class="btn btn-secondary btn-full" style="margin-top:8px; font-size:12px; color:var(--red);" onclick="resetAllData()">⚠️ 清空全部本地数据（重新初始化）</button>
     </div>
   </div>
 
@@ -1476,107 +1589,173 @@
         g.addColorStop(0, '#059669'); g.addColorStop(1, '#10b981');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 180);
         ctx.fillStyle = '#fff';
-        ctx.font = 'bold 76px sans-serif';
+        ctx.font = 'bold 74px sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('🦍', 90, 74);
+        ctx.fillText('🏋️', 90, 74);
         ctx.font = 'bold 26px -apple-system, PingFang SC, sans-serif';
-        ctx.fillText('钢铁猿减脂', 90, 142);
+        ctx.fillText('FitPlan', 90, 142);
         const url = c.toDataURL('image/png');
         document.getElementById('appleIconLink').href = url;
         document.getElementById('faviconLink').href = url;
       } catch (e) {}
     })();
 
-    // ===================== 2. DYNAMIC WEIGHT STAGE ENGINE =====================
+    // ===================== 2. DYNAMIC BMI STAGE ENGINE (Universal for Men & Women) =====================
     const WEIGHT_STAGES = [
       {
-        id: 's1', minW: 82, maxW: 999,
-        label: '阶段一 (≥82kg)', name: '大基数护膝启动期',
-        calOffset: -580, minCal: 1850, maxCal: 2000,
-        proteinPerKg: 1.55, waterPerKg: 29, extraSets: 0,
-        cardioRule: '跑步机坡度 6–10、速 3.8–4.5 快走 25–30m（严禁硬跑）；椭圆机零冲击优先；爬楼机初期 3–5 档 15m 起。',
-        dietRule: '三餐规律不跳午饭！猪脚饭/炒粉换成去皮瘦肉+半份饭+青菜，喝足 2500ml 水，每周稳掉 0.8–1.0kg。',
-        fitRule: '以钢铁猿固定插片器械打好安全发力基础，每组 12–15 次，重点护膝护腰。'
+        id: 's1', minBmi: 28.0, maxBmi: 99,
+        label: '阶段一 (BMI≥28)', name: '大基数护膝启动期',
+        calOffset: -550, proteinPerKg: 1.5, waterPerKg: 30, extraSets: 0,
+        cardioRule: '跑步机坡度 6–10、速 3.8–4.5 快走 25–30m（严禁硬跑伤膝）；椭圆机零冲击优先；爬楼机初期 3–5 档 15m 起。',
+        dietRule: '三餐规律不节食不跳午饭！高油外卖换成去皮瘦肉+半份饭+大量青菜，喝足饮水目标，每周稳步减重。',
+        fitRule: '以健身房固定插片器械打好安全发力基础，每组 12–15 次，重点护膝护腰。'
       },
       {
-        id: 's2', minW: 75, maxW: 81.99,
-        label: '阶段二 (75–81.9kg)', name: '黄金燃脂加速期',
-        calOffset: -520, minCal: 1720, maxCal: 1850,
-        proteinPerKg: 1.65, waterPerKg: 30, extraSets: 0,
-        cardioRule: '跑步机升级坡度 8–12、速 4.2–4.8 快走 30m；爬楼机升至 4–6 档 20–25m，可加入间歇爬坡。',
-        dietRule: '热量自动微调至 ~1780 kcal；午饭去皮半饭，晚饭尽量少精米面，多吃虾/鸡胸/瘦牛肉。',
-        fitRule: '推胸、高位下拉、倒蹬机每周尝试小幅递增 2.5–5kg，拉高肌肉量保代谢！'
+        id: 's2', minBmi: 24.5, maxBmi: 27.99,
+        label: '阶段二 (BMI 24.5–27.9)', name: '黄金燃脂加速期',
+        calOffset: -480, proteinPerKg: 1.65, waterPerKg: 31, extraSets: 0,
+        cardioRule: '关节压力明显下降！跑步机升级坡度 8–12、速 4.2–4.8 快走 30m；爬楼机升至 4–6 档 20–25m，可加入间歇爬坡。',
+        dietRule: '热量随体重下降自动微调；午餐坚持瘦肉+半饭，晚餐尽量减少精米面，多吃虾/鸡胸/鱼/牛肉。',
+        fitRule: '核心复合器械（推胸、高位下拉、倒蹬机）每周尝试小幅递增 2.5–5kg，拉高肌肉量保代谢！'
       },
       {
-        id: 's3', minW: 69, maxW: 74.99,
-        label: '阶段三 (69–74.9kg)', name: '塑形破平台期',
-        calOffset: -450, minCal: 1620, maxCal: 1750,
-        proteinPerKg: 1.8, waterPerKg: 32, extraSets: 1,
+        id: 's3', minBmi: 22.0, maxBmi: 24.49,
+        label: '阶段三 (BMI 22–24.4)', name: '塑形破平台期',
+        calOffset: -400, proteinPerKg: 1.8, waterPerKg: 32, extraSets: 1,
         cardioRule: '核心力量主项自动加 1 组！有氧升级爬楼机 5–7 档 20m 或跑步机高坡间歇走（坡度12快走2m+缓走1m）。',
-        dietRule: '轻度碳循环：训练日主食吃半碗-1碗，休息日晚餐只吃肉蛋菜，专攻腹部顽固脂肪。',
+        dietRule: '轻度碳循环：训练日主食正常吃半碗–1碗，休息日晚餐以肉蛋菜为主，专攻腹部顽固脂肪。',
         fitRule: '组间缩短至 60 秒维持高心率，加入雕腹核心动作，凸显胸肩背线条。'
       },
       {
-        id: 's4', minW: 0, maxW: 68.99,
-        label: '阶段四 (<69kg)', name: '线条雕刻维持期',
-        calOffset: -200, minCal: 1800, maxCal: 1950,
-        proteinPerKg: 1.85, waterPerKg: 32, extraSets: 1,
+        id: 's4', minBmi: 0, maxBmi: 21.99,
+        label: '阶段四 (BMI<22)', name: '线条雕刻维持期',
+        calOffset: -150, proteinPerKg: 1.85, waterPerKg: 32, extraSets: 1,
         cardioRule: '有氧缩至 15–20m 保持心肺即可，精力转向哑铃/龙门架力量塑形。',
-        dietRule: '逐步回升热量接近维持，高蛋白饮食防反弹，巩固易瘦体质。',
-        fitRule: '重点打造肩宽、倒三角背和腹肌线条。'
+        dietRule: '逐步回升热量接近维持，高蛋白均衡饮食防反弹，巩固易瘦体质。',
+        fitRule: '重点打造肩背比例与紧致线条。'
       }
     ];
 
+    function calcBmi(weight, heightCm) {
+      const hm = (Number(heightCm) || 170) / 100;
+      return weight / (hm * hm);
+    }
+
+    // Age-stratified training & metabolism profile
+    function getAgeProfile(age) {
+      const a = Number(age) || 25;
+      if (a < 30) {
+        return {
+          id: 'a1', label: '18–29岁 · 活力代谢期', weeklyDays: '3–4 练',
+          hrRange: '130–150 bpm', restSec: 60, setDelta: 0,
+          tip: '代谢旺盛、恢复快！坚持力量+有氧结合，核心主项可每周尝试小幅递增重量，塑形与掉秤同步起飞。'
+        };
+      }
+      if (a < 40) {
+        return {
+          id: 'a2', label: '30–39岁 · 抗衰稳代谢期', weeklyDays: '3–4 练',
+          hrRange: '125–145 bpm', restSec: 75, setDelta: 0,
+          tip: '30岁后肌肉量开始自然流失，千万不能只节食或只做有氧！务必保留力量训练保代谢，练前做足 5 分钟动态热身，保证 7 小时睡眠控皮质醇。'
+        };
+      }
+      if (a < 50) {
+        return {
+          id: 'a3', label: '40–49岁 · 护关节控糖期', weeklyDays: '3 练',
+          hrRange: '115–135 bpm', restSec: 90, setDelta: 0,
+          tip: '关节与腰椎恢复变慢：组间休息延长至 90 秒，选可控中等重量、严禁憋气与跳跃跑；饮食重点控精制米面与甜饮，优先优质蛋白+高纤蔬菜稳血糖。'
+        };
+      }
+      return {
+        id: 'a4', label: '50岁+ · 温和强骨健康期', weeklyDays: '2–3 练',
+        hrRange: '105–125 bpm', restSec: 90, setDelta: -1,
+        tip: '安全第一！系统已自动将主项减少 1 组防过度疲劳，坚持轻中重量抗阻强骨密度、防肌少症；有氧首选椭圆机与平缓快走，避免爬楼机高档位。'
+      };
+    }
+
+    function getGenderProfile(gender) {
+      if (gender === 'female') {
+        return {
+          isFemale: true,
+          label: '女性紧致塑形方案',
+          focus: '翘臀不粗腿 · 美背体态 · 瘦手臂拜拜肉 · 细腰收腹',
+          dietTip: '女性严禁极端低卡节食（每日不低于 1250 kcal），保证优质蛋白与适量优质碳水护内分泌；经期前体重水分波动 1–2kg 属正常现象，经期可开启主页「🌸 生理期」关怀模式！',
+          fitTip: '采用轻中重量 + 12–15 次高次数雕刻紧致线条（不会练成金刚芭比！），下肢主打高脚位倒蹬与坐姿髋外展专攻翘臀，有氧后必拉伸小腿防紧绷。'
+        };
+      }
+      return {
+        isFemale: false,
+        label: '男性力量减脂方案',
+        focus: '宽肩厚背倒三角 · 护膝高效燃脂 · 减腰腹保肌肉',
+        dietTip: '男性减脂重在保住瘦体重与高代谢（每日不低于 1500 kcal），每餐保证高蛋白摄入，少碰高油卤汁、炒粉与宵夜啤酒。',
+        fitTip: '推/拉/腿三分化搭配护膝有氧，在保证标准发力与呼吸的前提下逐步递增复合器械配重，打造挺拔倒三角体型。'
+      };
+    }
+
     function getStageForWeight(w) {
+      const bmi = calcBmi(w, state.profile.height);
       for (const s of WEIGHT_STAGES) {
-        if (w >= s.minW && w <= s.maxW) return s;
+        if (bmi >= s.minBmi && bmi <= s.maxBmi) return s;
       }
       return WEIGHT_STAGES[0];
     }
 
-    function computeDynamicTargets(weight) {
+    function computeDynamicTargets(weight, isPeriodDay = false) {
       const p = state.profile;
       const stage = getStageForWeight(weight);
-      const bmr = 10 * weight + 6.25 * p.height - 5 * p.age + 5;
-      const tdee = bmr * 1.43;
+      const ageProf = getAgeProfile(p.age);
+      const genderProf = getGenderProfile(p.gender);
+      const genderAdj = genderProf.isFemale ? -161 : 5;
+      const bmr = 10 * weight + 6.25 * p.height - 5 * p.age + genderAdj;
+      const actFactor = p.age >= 50 ? 1.35 : (p.age >= 40 ? 1.39 : 1.43);
+      const tdee = bmr * actFactor;
+      const safeFloor = genderProf.isFemale ? 1250 : 1500;
       let calTarget = Math.round((tdee + stage.calOffset) / 50) * 50;
-      calTarget = Math.max(stage.minCal, Math.min(stage.maxCal, calTarget));
-      const proteinTarget = Math.round(weight * stage.proteinPerKg);
-      const waterTarget = Math.round((weight * stage.waterPerKg) / 100) * 100;
+      calTarget = Math.max(safeFloor, Math.min(2600, calTarget));
+      if (genderProf.isFemale && isPeriodDay) calTarget += 120; // Gentle period care buffer
+      const proCoef = genderProf.isFemale ? Math.max(1.3, stage.proteinPerKg - 0.15) : stage.proteinPerKg;
+      const proteinTarget = Math.round(weight * proCoef);
+      const waterTarget = Math.max(1700, Math.min(3500, Math.round((weight * stage.waterPerKg) / 100) * 100));
       if (!p.autoStage) {
-        calTarget = Number(p.manualCal) || calTarget;
+        calTarget = (Number(p.manualCal) || calTarget) + (genderProf.isFemale && isPeriodDay ? 120 : 0);
         return {
-          stage, bmr: Math.round(bmr), calTarget, proteinTarget,
-          carbTarget: Math.round((calTarget * 0.42) / 4),
+          stage, ageProf, genderProf, bmr: Math.round(bmr), calTarget, proteinTarget,
+          carbTarget: Math.max(50, Math.round((calTarget * 0.42) / 4)),
           fatTarget: Math.round((calTarget * 0.25) / 9),
           waterTarget: Number(p.manualWater) || waterTarget
         };
       }
       return {
-        stage, bmr: Math.round(bmr), calTarget, proteinTarget,
-        carbTarget: Math.round((calTarget - proteinTarget * 4 - calTarget * 0.25) / 4),
+        stage, ageProf, genderProf, bmr: Math.round(bmr), calTarget, proteinTarget,
+        carbTarget: Math.max(50, Math.round((calTarget - proteinTarget * 4 - calTarget * 0.25) / 4)),
         fatTarget: Math.round((calTarget * 0.25) / 9),
         waterTarget
       };
     }
 
-    // ===================== 3. WORKOUT PLANS WITH ZERO-BASIS BEGINNER TEACHING =====================
+    // ===================== 3. WORKOUT PLANS (Gender × Age × BMI Adaptive!) =====================
     function getWorkoutPlans(stage, weight) {
-      const bonus = stage.extraSets || 0;
-      const isHeavy = weight >= 82;
-      const isMid = weight >= 75 && weight < 82;
-      const bf = weight / 86;
+      const p = state.profile;
+      const isFemale = p.gender === 'female';
+      const ageProf = getAgeProfile(p.age);
+      const isSenior = Number(p.age) >= 50;
+      const bonus = (stage.extraSets || 0) + (ageProf.setDelta || 0);
+      const restT = ageProf.restSec || 60;
+      const isHeavy = stage.id === 's1';
+      const isMid = stage.id === 's2';
+      const bf = (weight / 75) * (isFemale ? 0.88 : 1);
+      const clampSets = (base, add = 0) => Math.max(2, base + add);
 
-      return {
+      const maleBase = {
         push: {
-          id: 'push', short: '推日·胸肩', sub: '胸/肩/三头',
-          title: 'Day A · 胸 + 肩 + 三头（推日）',
-          desc: `约65分钟 · 预计消耗 ${Math.round(480 * bf)} kcal`,
-          burn: Math.round(480 * bf),
+          id: 'push', short: isFemale ? '美胸·天鹅臂' : '推日·胸肩', sub: isFemale ? '消副乳/瘦臂' : '胸/肩/三头',
+          title: isFemale ? 'Day A · 紧致美胸 + 直角肩 + 瘦手臂' : 'Day A · 胸 + 肩 + 三头（推日）',
+          desc: `约${isSenior ? 50 : 65}分钟 · 推荐心率 ${ageProf.hrRange} · 估耗 ${Math.round(440 * bf)} kcal`,
+          burn: Math.round(440 * bf),
           exercises: [
             {
-              id: 'chest_press', name: '坐姿推胸机', tag: '胸大肌主项 · 固定器械',
-              sets: 4 + bonus, reps: isHeavy ? '12-15次' : '10-12次', defaultWeight: isHeavy ? '25-35kg' : '35-45kg', timerSec: 60,
+              id: 'chest_press', name: '坐姿推胸机', tag: isFemale ? '紧致胸型 · 轻重塑形' : '胸大肌主项 · 固定器械',
+              sets: clampSets(isFemale ? 3 : 4, bonus), reps: isFemale ? '15次(轻重)' : (isHeavy ? '12-15次' : '10-12次'),
+              defaultWeight: isFemale ? '10-15kg' : (isHeavy ? '25-35kg' : '35-45kg'), timerSec: restT,
               setup: '1. 先把座椅拉销调高/调低：坐上去手握把手时，把手刚好齐平你的【胸口中间（乳头连线位置）】，千万别齐平肩膀。\n2. 双脚全脚掌踩实地面，屁股、后背、后脑勺贴紧靠背。',
               form: '1. 发力前先做两个小动作：① 挺胸；② 把肩膀往下压、远离耳朵（别缩脖子），感觉左右肩胛骨往中间微微夹紧贴住靠背。\n2. 心里默念“用胸口往中间挤”，把把手稳稳向前推出去（大约 1 秒推到位），推到手臂接近直但【手肘留一点弯曲】。\n3. 慢慢放回来（心里默数“1、2”两秒慢放），直到把手回到胸两侧、胸口有轻微拉扯感，立刻推下一次。',
               feel: '✅ 做对感觉：胸口两侧和腋窝前方有明显的酸胀、发紧感。\n❌ 做错提示：如果肩膀前面刺痛或只有手臂酸，说明你耸肩了或座椅调太低了，马上调高座椅、减轻 1 片重量。\n🏆 怎么算达标：选能标准做完 12–15 次的重量，做到最后 2–3 次明显吃力快推不动、但姿势没变形 = 完美达标！',
@@ -1628,14 +1807,14 @@
             },
             {
               id: 'cardio_incline', name: isHeavy ? '跑步机坡度快走(护膝)' : '跑步机高坡燃脂走',
-              tag: '钢铁猿跑步机充足 · 25-30分钟',
+              tag: '跑步机有氧 · 25-30分钟',
               sets: 1, reps: isHeavy ? '坡度6-10 / 速3.8-4.5' : (isMid ? '坡度8-12 / 速4.2-4.8' : '坡度10-14 间歇走'),
               defaultWeight: '30分钟', timerSec: 60,
               setup: '站上跑步机先别急着加速：先调坡度 0、速度 3.5 热身走 2 分钟，等关节活动开，再慢慢把坡度加到 6–10、速度调到 3.8–4.5。',
               form: '1. 抬头看前方别一直低头看手机，身体顺着坡度微微前倾，步子别迈太大。\n2. 脚跟先落地再过渡到全脚掌往后蹬地，感受屁股和大腿发力。\n3. 【双手自然前后摆臂，绝对不要死抓着扶手把身体挂在上面】，一扶手热量消耗直接砍一半！',
               feel: '✅ 做对感觉：走 10 分钟后额头和后背开始微微出汗，呼吸略微加快，屁股和大腿有温热发酸感。\n❌ 做错提示：如果喘得说不出话说明太快了，降速 0.3；如果膝盖前面刺痛立刻降坡度或去椭圆机。\n🏆 怎么算达标：持续走满 25–30 分钟，全程处于“微喘但还能一口气说完整句话”的状态 = 黄金燃脂心率达标！',
               breath: '不需要像举铁那样刻意憋吐，保持【有节奏的均匀深呼吸】：比如迈 2 步用鼻深吸气，再迈 2 步用嘴均匀呼出，这样最持久不岔气。',
-              avoid: '82kg+ 体重严禁在跑步机上硬跑！爬坡快走的燃脂效率和慢跑几乎一样，但对膝盖友好 10 倍。',
+              avoid: '大基数阶段严禁在跑步机上硬跑！爬坡快走的燃脂效率和慢跑几乎一样，但对膝盖友好 10 倍。',
               alts: [
                 { name: '椭圆机 25-30分钟', note: '阻力调 5–8 档，全脚掌踩实不踮脚，手脚协同推拉，膝盖完全零冲击。' }
               ]
@@ -1713,7 +1892,7 @@
               ]
             },
             {
-              id: 'cardio_elliptical', name: '椭圆机有氧', tag: '钢铁猿2台 · 零冲击护膝',
+              id: 'cardio_elliptical', name: '椭圆机有氧', tag: '零冲击护膝 · 25-30分钟',
               sets: 1, reps: isHeavy ? '阻力5-7 / 25-30m' : '阻力6-9 / 30m', defaultWeight: '30分钟', timerSec: 60,
               setup: '一只脚先踩低的那边踏板稳住，再迈上另一只脚；双手轻握前方活动长扶手，阻力调到 5–7 档（踩起来有点份量但不吃力）。',
               form: '1. 抬头挺胸收腹，【全程整个脚掌（包括脚后跟）死死贴紧踏板】，千万别踮着脚尖踩。\n2. 手推拉、脚踩蹬协同用力，膝盖始终对准正前方脚尖方向，别左右晃屁股。',
@@ -1764,9 +1943,9 @@
               form: '1. 后背贴紧靠背、双手抓紧两侧把手，用大腿前侧发力把小腿向上踢至接近伸直。\n2. 踢到最高点停顿 1 秒挤压大腿前侧，再慢慢控制 2 秒下放回来。',
               feel: '✅ 做对感觉：大腿正前方（膝盖上方整块肌肉）发酸发胀发热。\n❌ 做错提示：如果膝盖里面咯噔响或刺痛，说明重量太重或下放太靠后了，马上减轻重量、缩小一点下放幅度。\n🏆 怎么算达标：不猛踢不晃腰，稳稳做满 12–15 次大腿前侧有灼烧感即达标。',
               breath: '【用力向上踢起伸直时 → 嘴吐气（呼气）】；【慢慢下放回来时 → 鼻吸气】。',
-              avoid: '86kg 阶段严禁上大重量猛踢！用中等可控重量强化股四头肌，反而能像护膝一样保护膝关节。',
+              avoid: '大基数护膝阶段严禁上大重量猛踢！用中等可控重量强化股四头肌，反而能像护膝一样保护膝关节。',
               alts: [
-                { name: '箱式深蹲 / 哑铃弓步蹲', note: '82kg+ 建议背对哑铃凳做“屁股向后坐轻触凳面立刻起身”的箱式深蹲最护膝；下蹲吸气、起身吐气。' }
+                { name: '箱式深蹲 / 哑铃弓步蹲', note: '大基数初期建议背对哑铃凳做“屁股向后坐轻触凳面立刻起身”的箱式深蹲最护膝；下蹲吸气、起身吐气。' }
               ]
             },
             {
@@ -1814,7 +1993,7 @@
             {
               id: 'pushup_or_press', name: '上斜俯卧撑 / 坐姿推胸', tag: '上肢推力代谢',
               sets: 3, reps: '12-15次', defaultWeight: '自重/25kg', timerSec: 60,
-              setup: '86kg 做地面标准俯卧撑会太吃力，优先用【上斜俯卧撑】：双手撑在稳固的哑铃凳边缘（或史密斯机调到腰部高度的杠子上），双脚往后退，从头到脚绷直成一条斜线。',
+              setup: '新手或大基数做地面标准俯卧撑会太吃力，优先用【上斜俯卧撑】：双手撑在稳固的哑铃凳边缘（或史密斯机调到腰部高度的杠子上），双脚往后退，从头到脚绷直成一条斜线。',
               form: '1. 收紧肚子和屁股别塌腰，屈肘慢慢下放身体，让胸口中下沿轻触凳沿/杠子（手肘向斜后方 45° 打开，别向正两侧张开）。\n2. 胸口发力用力推起回到起始位置。',
               feel: '✅ 做对感觉：胸口和手臂后侧发力发酸，核心肚子也在帮忙绷紧。\n🏆 怎么算达标：身体全程绷直不塌腰，做满 12–15 次即达标。',
               breath: '【身体下放贴近凳沿时 → 鼻吸气】；【用力推起身体时 → 嘴吐气（呼气）】。',
@@ -1824,7 +2003,7 @@
             {
               id: 'full_row', name: '高位下拉 / 坐姿划船', tag: '上肢拉力代谢',
               sets: 3, reps: '15次', defaultWeight: '25-35kg', timerSec: 60,
-              setup: '看钢铁猿当下高位下拉或坐姿划船哪台空着就上哪台，配重比平时略轻 1 片（因为今天是高次数燃脂循环）。',
+              setup: '看健身房当下高位下拉或坐姿划船哪台空着就上哪台，配重比平时略轻 1 片（因为今天是高次数燃脂循环）。',
               form: '先沉肩、挺胸，用手肘往后/往下拉，拉近 1 秒、慢放 2 秒，组间只休 60 秒让心率保持在燃脂区间。',
               feel: '✅ 做对感觉：后背发酸、微微出汗喘气。\n🏆 怎么算达标：连做 3 组 × 15 次，组休严格卡 60 秒即达标。',
               breath: '【往身体方向拉近发力时 → 嘴吐气（呼气）】；【慢慢放回时 → 鼻吸气】。',
@@ -1833,14 +2012,14 @@
             },
             {
               id: 'stairmaster', name: '爬楼机燃脂主项',
-              tag: isHeavy ? '钢铁猿2台 · 初期15m' : '钢铁猿2台 · 20-25m',
+              tag: isHeavy ? '爬楼机 · 初期15分钟' : '爬楼机 · 20-25分钟',
               sets: 1, reps: isHeavy ? '3-5档 / 15分钟' : (isMid ? '4-6档 / 20分钟' : '5-7档 / 25分钟'),
               defaultWeight: isHeavy ? '15分钟' : '20分钟', timerSec: 60,
-              setup: '站上台阶中上部，先按开始选【3 档】热身适应 2 分钟，再按体感微调到 4–5 档（瘦到 78kg 以下再升到 5–7 档）。',
+              setup: '站上台阶中上部，先按开始选【3 档】热身适应 2 分钟，再按体感微调到 4–5 档（适应进阶后再升到 5–7 档）。',
               form: '1. 每一步都要把【整个脚掌（包括脚后跟）实实在在踩在台阶上】，千万别只用前脚掌踮着踩！\n2. 身体微微前倾，感觉用屁股和大腿把身体向上顶起。\n3. 【双手只轻轻搭在扶手上防摔倒，绝对不能弯腰把上半身重量趴在扶手上偷懒】！',
               feel: '✅ 做对感觉：5 分钟左右心跳飙升、开始大量出汗，屁股和大腿酸热，燃脂效率超高！\n❌ 做错提示：如果膝盖正前方发紧或刺痛，立刻按停下机换椭圆机或坡度走！\n🏆 怎么算达标：不趴扶手、全脚掌稳步踩满 15–20 分钟即达标。',
               breath: '深沉有节奏地呼吸（比如每踩 2–3 级台阶鼻吸气，再踩 2–3 级嘴吐气），千万别急促浅喘。',
-              avoid: '86kg 初期不要飙高档位装酷，稳住 3–5 档踩够时间比飙 10 档踩 3 分钟燃脂多得多且护膝！',
+              avoid: '初期不要飙高档位装酷，稳住 3–5 档踩够时间比飙 10 档踩 3 分钟燃脂多得多且护膝！',
               alts: [
                 { name: '跑步机坡度 8-12 快走 25m', note: '2台爬楼机满员时的最佳平替，燃脂效率几乎完全一致。' },
                 { name: '椭圆机中等阻力 25m', note: '膝盖感觉疲劳时的零冲击平替。' }
@@ -1887,6 +2066,87 @@
           ]
         }
       };
+
+      // Adapt weights, labels, and female-specific glute/posture specialization
+      if (isFemale) {
+        // Day A: Female upper toning (light weights, anti-batwing arms, posture)
+        maleBase.push.exercises[1].tag = '改善副乳 · 紧致胸线';
+        maleBase.push.exercises[1].defaultWeight = '10-15kg';
+        maleBase.push.exercises[2].name = '坐姿哑铃推举 / 侧平举';
+        maleBase.push.exercises[2].tag = '雕琢直角肩 · 不斜方肌代偿';
+        maleBase.push.exercises[2].defaultWeight = '2-5kg';
+        maleBase.push.exercises[2].reps = '15次';
+        maleBase.push.exercises[3].tag = '专瘦手臂拜拜肉 · 三头肌';
+        maleBase.push.exercises[3].defaultWeight = '5-12kg';
+        maleBase.push.exercises[3].reps = '15次';
+
+        // Day B: Female slim back & waist
+        maleBase.pull.short = '美背·细腰';
+        maleBase.pull.sub = '薄背/收腰';
+        maleBase.pull.title = 'Day B · 少女薄背 + 改善圆肩 + 细腰核心';
+        maleBase.pull.desc = `约${isSenior ? 50 : 60}分钟 · 推荐心率 ${ageProf.hrRange} · 估耗 ${Math.round(420 * bf)} kcal`;
+        maleBase.pull.exercises[0].defaultWeight = '15-25kg';
+        maleBase.pull.exercises[0].sets = clampSets(3, bonus);
+        maleBase.pull.exercises[1].defaultWeight = '15-25kg';
+        maleBase.pull.exercises[1].sets = clampSets(3, 0);
+        maleBase.pull.exercises[2].defaultWeight = '5-10kg';
+        maleBase.pull.exercises[3].defaultWeight = '2-4kg';
+        maleBase.pull.exercises[3].tag = '紧致手臂线条 · 不练粗';
+
+        // Day C: Female Glutes & Slim Legs (replaces quad-heavy leg extension with Hip Abduction!)
+        maleBase.legs.short = '翘臀·美腿';
+        maleBase.legs.sub = '练臀不粗腿';
+        maleBase.legs.title = 'Day C · 翘臀不粗腿 + 紧致下肢专项';
+        maleBase.legs.desc = `约${isSenior ? 50 : 65}分钟 · 练完必拉小腿 · 估耗 ${Math.round(460 * bf)} kcal`;
+        maleBase.legs.exercises[0].name = '高脚位倒蹬机（练臀不粗腿）';
+        maleBase.legs.exercises[0].tag = '蜜桃臀主项 · 脚踩踏板上方';
+        maleBase.legs.exercises[0].defaultWeight = '20-40kg';
+        maleBase.legs.exercises[0].sets = clampSets(3, bonus);
+        maleBase.legs.exercises[0].setup = '1. 坐稳腰臀死贴靠背；【关键：把双脚踩在踏板偏上方，比肩略宽、脚尖微外展 20°】，这样发力全在屁股，绝不粗大腿前侧！';
+        maleBase.legs.exercises[1].defaultWeight = '10-20kg';
+        maleBase.legs.exercises[2] = {
+          id: 'hip_abduction', name: '坐姿髋外展机（蜜桃臀神器）', tag: '臀中肌 · 改善臀部凹陷',
+          sets: clampSets(4, 0), reps: '15-20次', defaultWeight: '15-30kg', timerSec: restT,
+          setup: '1. 把器械拨片调到“向外推”的模式，坐稳让挡板贴紧膝盖外侧。\n2. 【进阶翘臀技巧】：屁股坐座椅前半段，上半身微微向前倾约 15°，双手扶前方把手，臀部发力感直接翻倍！',
+          form: '1. 用屁股两侧发力把双腿向两侧推开到最大幅度，在最外侧停顿 1 秒用力夹臀。\n2. 控制 2 秒慢慢收回（配重片别完全砸下去），立刻推下一次。',
+          feel: '✅ 做对感觉：屁股两侧偏上方（臀凹陷位置）明显酸胀灼热。\n❌ 做错提示：如果大腿外侧发酸、屁股没感觉，试着减小重量并把上身稍微往前倾 15°。\n🏆 怎么算达标：全程不晃腰，稳稳做满 15–20 次屁股两侧酸胀即达标！',
+          breath: '【双腿向外用力推开时 → 嘴吐气（呼气）】；【慢慢收回并拢时 → 鼻吸气】。',
+          avoid: '不要用大腿猛甩配重片，轻中重量慢做控制比大重量甩腿效果好 3 倍。',
+          alts: [
+            { name: '侧卧蚌式开合', note: '侧躺垫上屈膝并拢双脚，骨盆不向后翻，用臀部外侧把上方膝盖打开停 1 秒，每侧 20 次。' },
+            { name: '弹力带螃蟹步横走', note: '弹力带套在膝盖上方，微屈膝半蹲向左右横着迈步各 15 步。' }
+          ]
+        };
+        maleBase.legs.exercises[3].reps = '15-20次';
+        maleBase.legs.exercises[3].defaultWeight = '自重/5kg';
+
+        // Day D: Female full body + stairmaster glute focus
+        maleBase.full.short = '第4练·塑形';
+        maleBase.full.sub = '燃脂紧致';
+        maleBase.full.title = 'Day D · 全身紧致循环 + 有氧燃脂';
+        maleBase.full.exercises[0].defaultWeight = '5-8kg';
+        maleBase.full.exercises[1].name = '跪姿 / 上斜俯卧撑';
+        maleBase.full.exercises[1].defaultWeight = '自重/10kg';
+        maleBase.full.exercises[2].defaultWeight = '15-20kg';
+      }
+
+      // Senior (50+) Joint-Safety Auto-Adaptation
+      if (isSenior) {
+        maleBase.full.exercises[3].name = '椭圆机 / 缓坡快走(护膝)';
+        maleBase.full.exercises[3].tag = '50+ 护关节有氧 · 20分钟';
+        maleBase.full.exercises[3].reps = '低中阻力 / 20分钟';
+        maleBase.full.exercises[3].setup = '50岁+ 优先选择对膝盖零冲击的椭圆机（3–5 档）或跑步机缓坡（坡度 3–5、速度 3.8–4.2），无需强求爬楼机！';
+      }
+
+      // Sync age-based default rest timer & set counts
+      Object.values(maleBase).forEach(pl => {
+        if (pl.id === 'rest') return;
+        pl.exercises.forEach(ex => {
+          if (ex.sets > 1 && ex.timerSec >= 60) ex.timerSec = restT;
+        });
+      });
+
+      return maleBase;
     }
 
     const DEFAULT_WEEK_MAP = ['rest', 'push', 'pull', 'rest', 'legs', 'rest', 'full'];
@@ -2011,7 +2271,7 @@
     ];
 
     // ===================== 5. STATE & STORAGE =====================
-    const STORAGE_KEY = 'iron_ape_fatloss_v3';
+    const STORAGE_KEY = 'fitplan_pwa_v1';
 
     function getTodayStr() { return formatDateStr(new Date()); }
     function formatDateStr(d) {
@@ -2030,12 +2290,14 @@
     const DEFAULT_STATE = {
       theme: 'light',
       profile: {
-        gender: 'male', age: 27, height: 166,
-        initWeight: 86.0, goalWeight: 70.0,
+        configured: false,
+        gender: 'male', age: 25, height: 170,
+        initWeight: 75.0, goalWeight: 65.0,
         startDate: getTodayStr(), autoStage: true,
-        manualCal: 1900, manualWater: 2500, stepsTarget: 8000
+        manualCal: 1750, manualWater: 2200, stepsTarget: 8000
       },
       defaultBreakfast: JSON.parse(JSON.stringify(DEFAULT_BREAKFAST_TEMPLATE)),
+      weekSchedule: [...DEFAULT_WEEK_MAP],
       favoriteFoods: [],
       days: {}
     };
@@ -2057,6 +2319,8 @@
         profile: { ...base.profile, ...(parsed.profile || {}) },
         defaultBreakfast: Array.isArray(parsed.defaultBreakfast) && parsed.defaultBreakfast.length
           ? parsed.defaultBreakfast : base.defaultBreakfast,
+        weekSchedule: Array.isArray(parsed.weekSchedule) && parsed.weekSchedule.length === 7
+          ? parsed.weekSchedule : [...DEFAULT_WEEK_MAP],
         favoriteFoods: Array.isArray(parsed.favoriteFoods) ? parsed.favoriteFoods : [],
         days: (parsed.days && typeof parsed.days === 'object') ? parsed.days : {}
       };
@@ -2087,11 +2351,12 @@
 
     function createBlankDay(dateStr, includeDefaultBreakfast) {
       const wd = parseDateStr(dateStr).getDay();
+      const sched = (state.weekSchedule && state.weekSchedule.length === 7) ? state.weekSchedule : DEFAULT_WEEK_MAP;
       const bf = includeDefaultBreakfast
         ? (state.defaultBreakfast || DEFAULT_BREAKFAST_TEMPLATE).map((x, i) => ({ ...x, id: 'bf_' + Date.now() + '_' + i }))
         : [];
       return {
-        planId: DEFAULT_WEEK_MAP[wd],
+        planId: sched[wd] || 'rest',
         steps: 0, morningWeight: null, nightWeight: null, waist: null,
         meals: { breakfast: bf, lunch: [], dinner: [], snack: [] },
         drinks: [],
@@ -2162,6 +2427,11 @@
       }
       return null;
     }
+    function getWeeklyGymGoal() {
+      const sched = (state.weekSchedule && state.weekSchedule.length === 7) ? state.weekSchedule : DEFAULT_WEEK_MAP;
+      return Math.max(1, sched.filter(x => x !== 'rest').length);
+    }
+
     function getThisWeekWorkoutDays(dateStr) {
       const d = parseDateStr(dateStr);
       const dow = d.getDay() || 7;
@@ -2282,7 +2552,8 @@
       applyTheme();
       const day = getDayView(currentDate);
       const currW = getLatestWeight();
-      const targets = computeDynamicTargets(currW);
+      const isPeriod = state.profile.gender === 'female' && !!(day.habits && day.habits.period);
+      const targets = computeDynamicTargets(currW, isPeriod);
       const plans = getWorkoutPlans(targets.stage, currW);
       const nut = calcDayNutrition(day);
       const wStat = calcWorkoutStats(day, plans);
@@ -2303,8 +2574,11 @@
 
     function renderHeaderAndDate(currW, targets, wStat) {
       const p = state.profile;
+      const gTxt = p.gender === 'female' ? '女' : '男';
       document.getElementById('headerSub').textContent =
-        `男 · ${p.age}岁 · ${p.height}cm · 当前 ${currW.toFixed(1)}kg → 目标 ${Number(p.goalWeight).toFixed(1)}kg`;
+        `${gTxt} · ${p.age}岁 · ${p.height}cm · 当前 ${currW.toFixed(1)}kg → 目标 ${Number(p.goalWeight).toFixed(1)}kg`;
+      const ob = document.getElementById('onboardingTip');
+      if (ob) ob.style.display = p.configured ? 'none' : 'block';
       const d = parseDateStr(currentDate);
       const wn = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
       const isToday = currentDate === getTodayStr();
@@ -2327,7 +2601,7 @@
           <div style="font-weight:700;">🛡️ 超标 ${over} kcal 补救建议（四选一即可）</div>
           <div class="rescue-list">
             <div class="rescue-chip">🏃 跑步机坡度走<br/><b>${inclineMin} 分钟</b></div>
-            <div class="rescue-chip">⛰️ 钢铁猿爬楼机<br/><b>${stairMin} 分钟</b></div>
+            <div class="rescue-chip">⛰️ 健身房爬楼机<br/><b>${stairMin} 分钟</b></div>
             <div class="rescue-chip">🚶 饭后多散步<br/><b>${extraSteps.toLocaleString()} 步</b></div>
             <div class="rescue-chip">🍚 饮食微调<br/><b>明天少半碗饭</b></div>
           </div>
@@ -2340,15 +2614,16 @@
       const dayNum = Math.max(1, Math.floor((parseDateStr(currentDate) - startD) / 86400000) + 1);
       const weekNum = Math.ceil(dayNum / 7);
 
-      document.getElementById('stageTag').textContent = `第 ${dayNum} 天 (第 ${weekNum} 周) · ${targets.stage.label}`;
+      document.getElementById('stageTag').textContent = `第 ${dayNum} 天 · ${targets.genderProf.label} · ${targets.ageProf.label}`;
       document.getElementById('stageTitle').textContent = `${currW.toFixed(1)}kg · ${targets.stage.name}`;
       document.getElementById('stageDesc').textContent =
-        `自动匹配：每日 ${targets.calTarget} kcal · 蛋白 ${targets.proteinTarget}g · 饮水 ${targets.waterTarget}ml。瘦到新阶段自动更新计划！`;
+        `推荐 ${targets.ageProf.weeklyDays}（心率 ${targets.ageProf.hrRange}）｜每日 ${targets.calTarget} kcal · 蛋白 ${targets.proteinTarget}g · 饮水 ${targets.waterTarget}ml`;
 
       // Weekly Review KPI Strip
       const wkRev = calcWeeklyReview(currentDate, targets, plans);
+      const wkGoal = getWeeklyGymGoal();
       document.getElementById('kpiStreak').textContent = `${wkRev.streak}天`;
-      document.getElementById('kpiGym').textContent = `${wkRev.gymDays}/4`;
+      document.getElementById('kpiGym').textContent = `${wkRev.gymDays}/${wkGoal}`;
       document.getElementById('kpiAvgCal').textContent = wkRev.avgCal ? `${wkRev.avgCal}` : '--';
       const wDeltaEl = document.getElementById('kpiWDelta');
       if (wkRev.wDelta !== null) {
@@ -2410,7 +2685,7 @@
 
       const wkCnt = getThisWeekWorkoutDays(currentDate);
       document.getElementById('homeFitBig').textContent = `${wStat.pct}%`;
-      document.getElementById('homeFitSub').textContent = `${wStat.plan.short} · 本周 ${wkCnt}/4 天`;
+      document.getElementById('homeFitSub').textContent = `${wStat.plan.short} · 本周 ${wkCnt}/${wkGoal} 天`;
       document.getElementById('homeFitBar').style.width = `${wStat.pct}%`;
 
       const over = nut.totalCal - targets.calTarget;
@@ -2427,10 +2702,20 @@
       const waist = day.waist || getLatestWaist();
       document.getElementById('homeWaistVal').textContent = waist ? `${waist} cm` : '-- cm';
 
-      const sDone = !!day.habits.sleep, pDone = !!day.habits.poop;
+      const isFemale = p.gender === 'female';
+      const sDone = !!day.habits.sleep, pDone = !!day.habits.poop, perDone = isFemale && !!day.habits.period;
       document.getElementById('homeHabitCnt').textContent = `${(sDone ? 1 : 0) + (pDone ? 1 : 0)}/2`;
       document.getElementById('sleepHabitBtn').className = `mini-btn ${sDone ? 'primary' : ''}`;
       document.getElementById('poopHabitBtn').className = `mini-btn ${pDone ? 'primary' : ''}`;
+      const perBtn = document.getElementById('periodHabitBtn');
+      const perBanner = document.getElementById('periodBannerHome');
+      if (perBtn) {
+        perBtn.style.display = isFemale ? 'inline-flex' : 'none';
+        perBtn.className = `mini-btn ${perDone ? 'primary' : ''}`;
+      }
+      if (perBanner) perBanner.style.display = perDone ? 'block' : 'none';
+      const hSub = document.getElementById('homeHabitSub');
+      if (hSub) hSub.textContent = perDone ? '生理期关怀开启(+120卡)' : '熬夜/便秘易致体重虚高';
 
       renderWeightChart(currW);
       renderMilestones(currW);
@@ -2517,8 +2802,9 @@
 
     function renderFitnessPane(day, currW, targets, plans, nut, wStat) {
       const wkCnt = getThisWeekWorkoutDays(currentDate);
+      const wkGoal = getWeeklyGymGoal();
       document.getElementById('fitHeaderTitle').textContent = `🏋️ ${targets.stage.name}`;
-      document.getElementById('fitWeekBadge').textContent = `本周 ${wkCnt}/4 练`;
+      document.getElementById('fitWeekBadge').textContent = `本周 ${wkCnt}/${wkGoal} 练`;
 
       // 5 Plan Buttons in Clean Responsive Grid — 100% visible, ZERO clipping!
       document.getElementById('workoutPlanGrid').innerHTML = Object.values(plans).map(p => `
@@ -2619,7 +2905,7 @@
 
       const altsHtml = `
         <div class="alt-option ${altIdx === -1 ? 'active' : ''}">
-          <div><b>标准器械：${ex.name}</b><div class="muted">钢铁猿常规器械</div></div>
+          <div><b>标准器械：${ex.name}</b><div class="muted">健身房常规固定器械</div></div>
           <button class="mini-btn ${altIdx === -1 ? 'blue' : ''}" onclick="selectAltInModal('${ex.id}', -1)">${altIdx === -1 ? '使用中' : '换回标准'}</button>
         </div>
         ${ex.alts.map((a, idx) => `
@@ -2728,15 +3014,33 @@
     }
 
     function renderMilestones(currW) {
-      const g = Number(state.profile.goalWeight);
-      const ms = [
-        { target: 83, icon: '🥉', name: '首战告捷', sub: '≤83kg' },
-        { target: 80, icon: '🥈', name: '破八大关', sub: '≤80kg' },
-        { target: 75, icon: '🥇', name: '黄金燃脂', sub: '≤75kg' },
-        { target: g, icon: '👑', name: '阶段达成', sub: `≤${g}kg` }
-      ];
+      const initW = Number(state.profile.initWeight);
+      const goalW = Number(state.profile.goalWeight);
+      let ms;
+      if (initW > goalW + 0.5) {
+        const diff = initW - goalW;
+        const t1 = Number((initW - diff * 0.25).toFixed(1));
+        const t2 = Number((initW - diff * 0.50).toFixed(1));
+        const t3 = Number((initW - diff * 0.75).toFixed(1));
+        ms = [
+          { unlocked: currW <= t1, icon: '🥉', name: '首战告捷', sub: `≤${t1}kg` },
+          { unlocked: currW <= t2, icon: '🥈', name: '进度过半', sub: `≤${t2}kg` },
+          { unlocked: currW <= t3, icon: '🥇', name: '冲刺蜕变', sub: `≤${t3}kg` },
+          { unlocked: currW <= goalW, icon: '👑', name: '达成目标', sub: `≤${goalW}kg` }
+        ];
+      } else {
+        const diff = Math.max(1, goalW - initW);
+        const t1 = Number((initW + diff * 0.33).toFixed(1));
+        const t2 = Number((initW + diff * 0.66).toFixed(1));
+        ms = [
+          { unlocked: currW >= initW, icon: '🥉', name: '启动打卡', sub: `${initW}kg` },
+          { unlocked: currW >= t1, icon: '🥈', name: '稳步推进', sub: `${t1}kg` },
+          { unlocked: currW >= t2, icon: '🥇', name: '接近目标', sub: `${t2}kg` },
+          { unlocked: currW >= goalW, icon: '👑', name: '达成目标', sub: `${goalW}kg` }
+        ];
+      }
       document.getElementById('milestoneGrid').innerHTML = ms.map(m => `
-        <div class="milestone-item ${currW <= m.target ? 'unlocked' : ''}">
+        <div class="milestone-item ${m.unlocked ? 'unlocked' : ''}">
           <div style="font-size:18px;">${m.icon}</div>
           <div style="font-size:11px; font-weight:700; margin-top:2px;">${m.name}</div>
           <div class="muted" style="font-size:10px;">${m.sub}</div>
@@ -2766,6 +3070,7 @@
     // ===================== 8. 3-TAB NAVIGATION & SWIPE =====================
     function goTab(idx) {
       closeAllModals();
+      if (typeof dateDropdownOpen !== 'undefined' && dateDropdownOpen) toggleDateDropdown(false);
       activeTabIdx = Math.max(0, Math.min(2, idx));
       const track = document.getElementById('pagesTrack');
       track.classList.remove('dragging');
@@ -2876,7 +3181,8 @@
         }
         if (!sub) {
           const wd = new Date(calViewYear, calViewMonth, dayNum).getDay();
-          sub = planShortMap[DEFAULT_WEEK_MAP[wd]] || '';
+          const sched = (state.weekSchedule && state.weekSchedule.length === 7) ? state.weekSchedule : DEFAULT_WEEK_MAP;
+          sub = planShortMap[sched[wd]] || '';
         }
         html += `
           <div class="cal-cell ${isToday ? 'is-today' : ''} ${isSel ? 'is-selected' : ''} ${hasData ? 'has-data' : ''}" onclick="pickDateFromDropdown('${ds}')">
@@ -2942,7 +3248,28 @@
     }
 
     function openStageGuideModal() {
-      const currStage = getStageForWeight(getLatestWeight());
+      const currW = getLatestWeight();
+      const day = getDayView(currentDate);
+      const isPeriod = state.profile.gender === 'female' && !!(day.habits && day.habits.period);
+      const targets = computeDynamicTargets(currW, isPeriod);
+      const currStage = targets.stage;
+      const p = state.profile;
+      const bmi = calcBmi(currW, p.height).toFixed(1);
+      const gTxt = targets.genderProf.isFemale ? '女' : '男';
+
+      document.getElementById('personalPlanSummary').innerHTML = `
+        <div class="tip-block" style="background:var(--blue-soft); border:1.5px solid var(--blue); margin-bottom:0;">
+          <div style="font-size:13.5px; font-weight:800; color:var(--blue); margin-bottom:5px;">
+            🎯 你的专属处方：${gTxt} · ${p.age}岁 · ${p.height}cm · ${currW.toFixed(1)}kg (BMI ${bmi})
+          </div>
+          <div style="margin-bottom:4px;"><b>📌 方案定位：</b>${targets.genderProf.label}（${targets.genderProf.focus}）</div>
+          <div style="margin-bottom:4px;"><b>⏱ 训练节奏：</b>每周推荐 <b>${targets.ageProf.weeklyDays}</b> ｜ 有氧心率 <b>${targets.ageProf.hrRange}</b> ｜ 默认组休 <b>${targets.ageProf.restSec}秒</b></div>
+          <div style="margin-bottom:4px;"><b>🍽️ 每日指标：</b>热量 <b>${targets.calTarget} kcal</b>（基础代谢 ${targets.bmr}）｜蛋白 <b>${targets.proteinTarget}g</b>｜水 <b>${targets.waterTarget}ml</b></div>
+          <div style="margin-bottom:4px;"><b>🧬 性别专属建议：</b>${targets.genderProf.dietTip}</div>
+          <div style="margin-bottom:4px;"><b>🏋️ 塑形重点：</b>${targets.genderProf.fitTip}</div>
+          <div><b>⏳ 年龄段建议（${targets.ageProf.label}）：</b>${targets.ageProf.tip}</div>
+        </div>`;
+
       document.getElementById('stageRoadmapList').innerHTML = WEIGHT_STAGES.map(s => {
         const active = s.id === currStage.id;
         return `
@@ -2963,7 +3290,11 @@
       const day = ensureDay(currentDate);
       day.habits[key] = !day.habits[key];
       saveState(); renderAll();
-      showToast(day.habits[key] ? '已打卡 ✅' : '已取消');
+      if (key === 'period') {
+        showToast(day.habits.period ? '🌸 已开启生理期关怀（热量+120卡，温和运动为主）' : '已关闭生理期状态');
+      } else {
+        showToast(day.habits[key] ? '已打卡 ✅' : '已取消');
+      }
     }
     function addSteps(n) {
       const day = ensureDay(currentDate);
@@ -3002,12 +3333,31 @@
       document.getElementById('customDrinkName').value = '';
       document.getElementById('customDrinkMl').value = '500';
       document.getElementById('customDrinkCal').value = '0';
+      renderModalTodayDrinks();
       openModal('drinkModal');
+    }
+    function renderModalTodayDrinks() {
+      const box = document.getElementById('modalTodayDrinksBox');
+      if (!box) return;
+      const list = getDayView(currentDate).drinks || [];
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <div class="divider"></div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">📋 今日已记饮品（点 × 可撤回）</div>
+        ${list.map((dr, idx) => `
+          <div class="meal-item">
+            <div>
+              <div class="meal-name">${escapeHtml(dr.name)}</div>
+              <div class="meal-meta">${dr.ml}ml · ${dr.cal}kcal${dr.time ? ' · ' + dr.time : ''}</div>
+            </div>
+            <button class="del-btn" onclick="deleteDrink(${idx})">×</button>
+          </div>`).join('')}`;
     }
     function pickModalDrink(source, idx) {
       const d = (QUICK_DRINKS[source] || QUICK_DRINKS.daily)[idx];
       if (!d) return;
       quickAddDrink('q', d.ml, d.name, d.cal, source, d.pro || 0);
+      renderModalTodayDrinks();
     }
     function saveCustomDrink() {
       const name = document.getElementById('customDrinkName').value.trim();
@@ -3019,7 +3369,7 @@
     }
     function deleteDrink(idx) {
       ensureDay(currentDate).drinks.splice(idx, 1);
-      saveState(); renderAll(); showToast('已删除该饮品');
+      saveState(); renderAll(); renderModalTodayDrinks(); showToast('已删除该饮品');
     }
 
     // Diet Modal
@@ -3163,7 +3513,9 @@
       if (!day.workout.setsDone[exId]) day.workout.setsDone[exId] = Array(total).fill(false);
       day.workout.setsDone[exId][idx] = !day.workout.setsDone[exId][idx];
       saveState(); renderAll();
-      if (day.workout.setsDone[exId][idx] && total > 1) startRestTimer(60);
+      if (day.workout.setsDone[exId][idx] && total > 1) {
+        startRestTimer(getAgeProfile(state.profile.age).restSec || 60, '组间休息');
+      }
     }
     function toggleAllSets(exId, total) {
       const day = ensureDay(currentDate);
@@ -3221,7 +3573,7 @@
       const w = getLatestWeight();
       document.getElementById('burnCalcResult').innerHTML = `
         <div class="rescue-chip" style="background:var(--surface-2);">🏃 跑步机坡度走<br/><b>${Math.ceil(kcal / (w * 0.115))} 分钟</b></div>
-        <div class="rescue-chip" style="background:var(--surface-2);">⛰️ 钢铁猿爬楼机<br/><b>${Math.ceil(kcal / (w * 0.135))} 分钟</b></div>
+        <div class="rescue-chip" style="background:var(--surface-2);">⛰️ 健身房爬楼机<br/><b>${Math.ceil(kcal / (w * 0.135))} 分钟</b></div>
         <div class="rescue-chip" style="background:var(--surface-2);">🚲 椭圆机中等阻力<br/><b>${Math.ceil(kcal / (w * 0.105))} 分钟</b></div>
         <div class="rescue-chip" style="background:var(--surface-2);">🚶 日常步行<br/><b>${Math.ceil(kcal / (w * 0.0005)).toLocaleString()} 步</b></div>`;
     }
@@ -3229,6 +3581,7 @@
     // Settings & Backup
     function openSettingsModal() {
       const p = state.profile;
+      document.getElementById('setGender').value = p.gender === 'female' ? 'female' : 'male';
       document.getElementById('setHeight').value = p.height;
       document.getElementById('setAge').value = p.age;
       document.getElementById('setInitWeight').value = p.initWeight;
@@ -3240,7 +3593,37 @@
       document.getElementById('setManualWater').value = p.manualWater;
       document.getElementById('importBox').style.display = 'none';
       toggleManualTargetsUI();
+      renderWeekScheduleEditor();
       openModal('settingsModal');
+    }
+    function renderWeekScheduleEditor() {
+      const box = document.getElementById('weekScheduleGrid');
+      if (!box) return;
+      const sched = (state.weekSchedule && state.weekSchedule.length === 7) ? state.weekSchedule : [...DEFAULT_WEEK_MAP];
+      const order = [1, 2, 3, 4, 5, 6, 0]; // Mon..Sun
+      const dayLbl = ['日', '一', '二', '三', '四', '五', '六'];
+      const pLbl = { push: '推', pull: '拉', legs: '腿', full: '爬', rest: '休' };
+      box.innerHTML = order.map(wd => {
+        const pid = sched[wd] || 'rest';
+        const isRest = pid === 'rest';
+        return `
+          <button type="button" onclick="cycleWeekDayPlan(${wd})"
+            style="border:1px solid ${isRest ? 'var(--border)' : 'var(--primary)'}; background:${isRest ? 'var(--surface-2)' : 'var(--primary-soft)'}; color:${isRest ? 'var(--text-sub)' : 'var(--primary-dark)'}; border-radius:10px; padding:6px 2px; cursor:pointer; text-align:center;">
+            <div style="font-size:10px; opacity:0.8;">周${dayLbl[wd]}</div>
+            <div style="font-size:13px; font-weight:800; margin-top:2px;">${pLbl[pid] || '休'}</div>
+          </button>`;
+      }).join('');
+    }
+    function cycleWeekDayPlan(wd) {
+      const cycle = ['push', 'pull', 'legs', 'full', 'rest'];
+      if (!Array.isArray(state.weekSchedule) || state.weekSchedule.length !== 7) {
+        state.weekSchedule = [...DEFAULT_WEEK_MAP];
+      }
+      const cur = state.weekSchedule[wd] || 'rest';
+      state.weekSchedule[wd] = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+      saveState();
+      renderWeekScheduleEditor();
+      renderAll();
     }
     function toggleManualTargetsUI() {
       const auto = document.getElementById('setAutoStage').checked;
@@ -3252,6 +3635,8 @@
     }
     function saveSettings() {
       const p = state.profile;
+      p.gender = document.getElementById('setGender').value === 'female' ? 'female' : 'male';
+      p.configured = true;
       const h = parseInt(document.getElementById('setHeight').value, 10);
       const age = parseInt(document.getElementById('setAge').value, 10);
       const iw = parseFloat(document.getElementById('setInitWeight').value);
@@ -3267,9 +3652,9 @@
       if (sd) p.startDate = sd;
       if (st >= 2000 && st <= 30000) p.stepsTarget = st;
       p.autoStage = document.getElementById('setAutoStage').checked;
-      if (mc >= 1200 && mc <= 3500) p.manualCal = mc;
+      if (mc >= 1000 && mc <= 3500) p.manualCal = mc;
       if (mw >= 1000 && mw <= 5000) p.manualWater = mw;
-      saveState(); closeModal('settingsModal'); renderAll(); showToast('设置已保存 ✅');
+      saveState(); closeModal('settingsModal'); renderAll(); showToast('个人参数已保存 ✅');
     }
     function exportData() {
       const txt = JSON.stringify(state);
@@ -3292,7 +3677,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `钢铁猿减脂备份_${getTodayStr()}.json`;
+        a.download = `FitPlan备份_${getTodayStr()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3326,6 +3711,13 @@
       delete state.days[currentDate];
       saveState(); closeModal('settingsModal'); renderAll();
       showToast(`已清空 ${currentDate} 的记录`);
+    }
+    function resetAllData() {
+      if (!confirm('⚠️ 确定要清空全部本地记录并恢复初始状态吗？建议先点上方「导出备份文件」！')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = normalizeState(null);
+      saveState(); closeModal('settingsModal'); renderAll();
+      showToast('已恢复初始状态，请重新设置个人参数');
     }
     function importData() {
       try {
@@ -3471,6 +3863,7 @@
     }
 
     function openModal(id) {
+      if (typeof dateDropdownOpen !== 'undefined' && dateDropdownOpen) toggleDateDropdown(false);
       document.getElementById(id).classList.add('open');
       document.body.classList.add('modal-open');
     }

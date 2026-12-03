@@ -1,5 +1,5 @@
-// 钢铁猿减脂计划 · GitHub Pages 离线缓存 Service Worker (Network-First)
-const CACHE_NAME = 'iron-ape-pwa-v1';
+// FitPlan PWA · GitHub Pages 离线缓存 Service Worker (Network-First)
+const CACHE_NAME = 'fitplan-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -23,7 +23,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Network-First: 有网时拉取最新 GitHub Pages 更新并顺手刷新离线缓存；断网/地下室无信号时 0 秒走缓存！
+// Network-First: 有网时拉取最新更新并刷新离线缓存；断网/地下室无信号时 0 秒走本地缓存
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);

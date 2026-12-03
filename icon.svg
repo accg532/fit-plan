@@ -8,12 +8,11 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <g fill="#ffffff">
-    <!-- Minimalist Dumbbell Icon -->
-    <rect x="116" y="176" width="38" height="100" rx="14"/>
-    <rect x="78" y="198" width="28" height="56" rx="11" opacity="0.88"/>
-    <rect x="358" y="176" width="38" height="100" rx="14"/>
-    <rect x="406" y="198" width="28" height="56" rx="11" opacity="0.88"/>
-    <rect x="154" y="212" width="204" height="28" rx="10"/>
+    <rect x="116" y="168" width="38" height="104" rx="14"/>
+    <rect x="78" y="192" width="28" height="56" rx="11" opacity="0.88"/>
+    <rect x="358" y="168" width="38" height="104" rx="14"/>
+    <rect x="406" y="192" width="28" height="56" rx="11" opacity="0.88"/>
+    <rect x="154" y="206" width="204" height="28" rx="10"/>
   </g>
-  <text x="256" y="388" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="68" font-weight="800" letter-spacing="4">钢铁猿减脂</text>
+  <text x="256" y="388" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="78" font-weight="800" letter-spacing="2">FitPlan</text>
 </svg>

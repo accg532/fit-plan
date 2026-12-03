@@ -1,7 +1,7 @@
 {
-  "name": "钢铁猿减脂计划",
-  "short_name": "钢铁猿减脂",
-  "description": "男·27岁专属钢铁猿自助健身房训练、广东外卖饮食与早晚体重动态减脂打卡",
+  "name": "FitPlan · 减脂健身与饮食打卡",
+  "short_name": "FitPlan",
+  "description": "面向全机型手机（iPhone / 小米 / vivo 等）的纯静态离线 PWA 减脂健身房训练与饮食打卡工具",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
