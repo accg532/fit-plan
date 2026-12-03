@@ -1,0 +1,19 @@
+{
+  "name": "钢铁猿减脂计划",
+  "short_name": "钢铁猿减脂",
+  "description": "男·27岁专属钢铁猿自助健身房训练、广东外卖饮食与早晚体重动态减脂打卡",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
